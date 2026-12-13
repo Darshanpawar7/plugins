@@ -16,7 +16,8 @@
     "lint": "headlamp-plugin lint",
     "test": "headlamp-plugin test",
     "tsc": "headlamp-plugin tsc",
-    "package": "headlamp-plugin package"
+    "package": "headlamp-plugin package",
+    "i18n": "headlamp-plugin i18n"
   },
   "keywords": [
     "headlamp",

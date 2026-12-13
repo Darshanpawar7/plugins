@@ -16,8 +16,12 @@
 
 import { ApiProxy } from '@kinvolk/headlamp-plugin/lib';
 
-/** The API versions OpenKruise has served its workloads under. */
-const apiVersions = ['apps.kruise.io/v1beta1', 'apps.kruise.io/v1alpha1'];
+/** The API versions OpenKruise and OpenKruise Agents have served their resources under. */
+const apiVersions = [
+  'apps.kruise.io/v1beta1',
+  'apps.kruise.io/v1alpha1',
+  'agents.kruise.io/v1alpha1',
+];
 
 export interface Discovery {
   /** Plural names of the resources the cluster serves. */

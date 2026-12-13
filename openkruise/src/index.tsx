@@ -23,6 +23,17 @@ import {
 } from '@kinvolk/headlamp-plugin/lib';
 import { EmptyContent, Loader } from '@kinvolk/headlamp-plugin/lib/components/common';
 import { type ComponentType, useEffect, useState } from 'react';
+import {
+  SandboxClaimDetail,
+  SandboxClaimList,
+  SandboxDetail,
+  SandboxList,
+  SandboxSetDetail,
+  SandboxSetList,
+  SandboxUpdateOpsDetail,
+  SandboxUpdateOpsList,
+} from './agents/pages';
+import { Sandbox, SandboxClaim, SandboxSet, SandboxUpdateOps } from './agents/resources';
 import { discover, type Discovery, isMissing } from './discovery';
 import { SidecarSetDetail, SidecarSetList } from './pages/sidecarSet';
 import {
@@ -68,6 +79,30 @@ const pages = [
     list: SidecarSetList,
     detail: SidecarSetDetail,
   },
+  {
+    label: 'SandboxSets',
+    resource: SandboxSet,
+    list: SandboxSetList,
+    detail: SandboxSetDetail,
+  },
+  {
+    label: 'Sandboxes',
+    resource: Sandbox,
+    list: SandboxList,
+    detail: SandboxDetail,
+  },
+  {
+    label: 'SandboxClaims',
+    resource: SandboxClaim,
+    list: SandboxClaimList,
+    detail: SandboxClaimDetail,
+  },
+  {
+    label: 'SandboxUpdateOps',
+    resource: SandboxUpdateOps,
+    list: SandboxUpdateOpsList,
+    detail: SandboxUpdateOpsDetail,
+  },
 ];
 
 const entryName = (apiName: string) => `openkruise-${apiName}`;
@@ -93,8 +128,12 @@ function withDiscovery(Page: ComponentType, apiName: string) {
         if (!current) return;
         latest = discoveries;
         setAnswer({ clusters, discoveries });
+        const first = pages.find(({ resource }) => !isMissing(discoveries, resource.apiName));
         // Registering an entry again makes Headlamp filter the sidebar with the new answer.
-        registerSidebarEntry(rootEntry);
+        registerSidebarEntry({
+          ...rootEntry,
+          url: first ? `/openkruise/${first.resource.apiName}` : rootEntry.url,
+        });
       });
       return () => {
         current = false;
